@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Dropshipping - Profit Real</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>▪ Dashboard Dropshipping</h1>
+            <div class="header-info">
+                <span class="date" id="currentDate">Junio 2026</span>
+                <button class="btn-refresh" onclick="refreshData()">🔄 Actualizar</button>
+            </div>
+        </header>
+
+        <!-- Main Metrics -->
+        <section class="main-metrics">
+            <div class="metric-card profit">
+                <div class="metric-icon">💰</div>
+                <div class="metric-content">
+                    <h3>Profit Real Este Mes</h3>
+                    <div class="metric-value" id="profitReal">$4,250</div>
+                    <div class="metric-change positive">↑ +15% vs mes anterior</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">📈</div>
+                <div class="metric-content">
+                    <h3>ROAS</h3>
+                    <div class="metric-value" id="roas">2.8x</div>
+                    <div class="metric-subtitle">Retorno de inversión</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">⚡</div>
+                <div class="metric-content">
+                    <h3>Órdenes Confirmadas</h3>
+                    <div class="metric-value" id="ordenes">127</div>
+                    <div class="metric-subtitle">Este mes</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Investment Section -->
+        <section class="section">
+            <h2>💸 Inversión del Mes</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="platform-stat">
+                        <div class="platform-header">
+                            <span class="platform-name tiktok">TikTok Ads</span>
+                            <span class="platform-amount" id="gastoTiktok">$122.72</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill tiktok" style="width: 55%"></div>
+                        </div>
+                        <div class="platform-details">
+                            <span>55% del total</span>
+                            <span id="conversionesTiktok">68 conversiones</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="platform-stat">
+                        <div class="platform-header">
+                            <span class="platform-name facebook">Meta Ads (Facebook/Instagram)</span>
+                            <span class="platform-amount" id="gastoMeta">$100.00</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill facebook" style="width: 45%"></div>
+                        </div>
+                        <div class="platform-details">
+                            <span>45% del total</span>
+                            <span id="conversionesMeta">59 conversiones</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-row">
+                <div class="summary-item">
+                    <span class="summary-label">CPA Promedio:</span>
+                    <span class="summary-value" id="cpa">$2.00</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total Gastado:</span>
+                    <span class="summary-value highlight" id="totalGastado">$222.72</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Income Section -->
+        <section class="section">
+            <h2>💵 Ingresos y Utilidad</h2>
+            <div class="grid-3">
+                <div class="card income-card">
+                    <div class="income-label">Droppi (Dinero Real)</div>
+                    <div class="income-value" id="ingresoDroppi">$227.72</div>
+                    <div class="income-note">Pago contra entrega</div>
+                </div>
+
+                <div class="card income-card">
+                    <div class="income-label">Shopify (Facturación)</div>
+                    <div class="income-value secondary" id="ingresoShopify">$600.00</div>
+                    <div class="income-note">Solo referencia</div>
+                </div>
+
+                <div class="card income-card profit-highlight">
+                    <div class="income-label">Utilidad Bruta</div>
+                    <div class="income-value profit" id="utilidadBruta">$127.72</div>
+                    <div class="income-note">Droppi - Ads</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Administrative Expenses -->
+        <section class="section">
+            <h2>🏢 Gastos Administrativos</h2>
+            <div class="expenses-grid">
+                <div class="expense-item">
+                    <span class="expense-name">Sueldo Adrian</span>
+                    <span class="expense-amount">$500.00</span>
+                </div>
+                <div class="expense-item">
+                    <span class="expense-name">Sueldo Matias</span>
+                    <span class="expense-amount">$500.00</span>
+                </div>
+                <div class="expense-item">
+                    <span class="expense-name">Soporte 1</span>
+                    <span class="expense-amount">$0.00</span>
+                </div>
+                <div class="expense-item">
+                    <span class="expense-name">Soporte 2</span>
+                    <span class="expense-amount">$0.00</span>
+                </div>
+                <div class="expense-item">
+                    <span class="expense-name">Comisiones Soporte</span>
+                    <span class="expense-amount">$0.00</span>
+                </div>
+                <div class="expense-item">
+                    <span class="expense-name">SRI</span>
+                    <span class="expense-amount">$0.00</span>
+                </div>
+                <div class="expense-item">
+                    <span class="expense-name">Shopify</span>
+                    <span class="expense-amount">$59.00</span>
+                </div>
+                <div class="expense-item total">
+                    <span class="expense-name">Total Gastos Admin</span>
+                    <span class="expense-amount" id="totalGastosAdmin">$1,059.00</span>
+                </div>
+            </div>
+
+            <div class="final-profit">
+                <div class="final-profit-label">💰 Utilidad Neta Final</div>
+                <div class="final-profit-value" id="utilidadNeta">-$931.28</div>
+                <div class="final-profit-note">Utilidad Bruta - Gastos Administrativos</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🔄 Última actualización: <span id="lastUpdate">Hace 5 minutos</span></p>
+            <p class="footer-note">Los datos se actualizan automáticamente cada hora</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
